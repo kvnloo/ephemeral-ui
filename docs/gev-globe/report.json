@@ -1,0 +1,340 @@
+{
+ "url": "http://localhost:8765/demos.html?kind=gev-globe",
+ "at": "2026-12-06T09:20:31.329Z",
+ "viewports": {
+  "desktop": {
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "dsf": 1,
+   "feeds": {
+    "flights": "fallback",
+    "ais-live-vessels": "fallback",
+    "local-firms": "live",
+    "satellites": "live",
+    "earthquakes": "live"
+   },
+   "checks": [
+    {
+     "name": "live feeds: earthquakes, fires and satellites answer from the public network",
+     "ok": true,
+     "detail": "{\"flights\":\"fallback\",\"ais-live-vessels\":\"fallback\",\"local-firms\":\"live\",\"satellites\":\"live\",\"earthquakes\":\"live\"}"
+    },
+    {
+     "name": "live feeds: flights and ships are labelled sample (no CORS-open public feed), never silently live",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "live feeds: layer chips say LIVE or SAMPLE",
+     "ok": true,
+     "detail": "flights=SAMPLE ais-live-vessels=SAMPLE local-firms=LIVE satellites=LIVE earthquakes=LIVE"
+    },
+    {
+     "name": "(a) live run: 0 console errors and 0 page errors",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(e) zero static images in the card; two real canvases and a live globe object",
+     "ok": true,
+     "detail": "{\"imgs\":0,\"canvases\":2,\"hasGlobe\":true}"
+    },
+    {
+     "name": "(e) the canvas is not flat or blank",
+     "ok": true,
+     "detail": "609 distinct colours"
+    },
+    {
+     "name": "(b) control: an undisturbed globe keeps its camera and a pixel-identical earth",
+     "ok": true,
+     "detail": "0 base px changed, camera [20,20]"
+    },
+    {
+     "name": "(b) horizontal drag rotates the camera by the angle the drag implies",
+     "ok": true,
+     "detail": "lon 20 -> 56.07 (36.1°, expected 35.9°)"
+    },
+    {
+     "name": "(b) horizontal drag changes the rendered pixels",
+     "ok": true,
+     "detail": "88775 px changed (38.5% of lit pixels)"
+    },
+    {
+     "name": "(b) vertical drag tilts the globe (latitude changes, longitude holds)",
+     "ok": true,
+     "detail": "lat 22 -> 2.76"
+    },
+    {
+     "name": "(b) zoom in magnifies the globe",
+     "ok": true,
+     "detail": "zoom 1 -> 1.96"
+    },
+    {
+     "name": "(b) reset returns to the starting camera",
+     "ok": true,
+     "detail": "{\"lon\":20,\"lat\":22,\"zoom\":1,\"layers\":\"flights,ais-live-vessels,local-firms,satellites,earthquakes\",\"markers\":188,\"selected\":null,\"feeds\":\"flights:fallback,ais-live-vessels:fallback,local-firms:fallback,satellites:fallback,earthquakes:fallback\"}"
+    },
+    {
+     "name": "(c) toggling Flights flips its aria-pressed state and layer list",
+     "ok": true,
+     "detail": "ais-live-vessels,local-firms,satellites,earthquakes"
+    },
+    {
+     "name": "(c) toggling Flights drops its markers from the count and its pixels from the canvas",
+     "ok": true,
+     "detail": "markers 188 -> 128; flight-colour px 466 -> 0"
+    },
+    {
+     "name": "(c) the other layers keep drawing",
+     "ok": true,
+     "detail": "ship px 358 -> 358"
+    },
+    {
+     "name": "(c) toggling it back restores the layer",
+     "ok": true,
+     "detail": "px 466"
+    },
+    {
+     "name": "(d) a ship marker is on screen to click",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) clicking the marker opens its inspector with the marker's own fields",
+     "ok": true,
+     "detail": "SAMPLE MAERSK 10Cargo×MMSI9990000IMOUnavailableSpeed17 ktCourse139°DestinationUn"
+    },
+    {
+     "name": "(d) the inspector sits fully inside the globe stage",
+     "ok": true,
+     "detail": "{\"x\":441,\"y\":237.375,\"width\":228,\"height\":246.5}"
+    },
+    {
+     "name": "(d) the selection is reflected in card state",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) clicking empty space closes the inspector",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) the keyboard roster selects a marker and flies the globe to it",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(b) keyboard: arrow keys turn the globe and + zooms",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "layout: no horizontal overflow",
+     "ok": true,
+     "detail": "{\"overflow\":false,\"cardRight\":1120,\"vw\":1280}"
+    },
+    {
+     "name": "(a) offline run: 0 console errors and 0 page errors from the card (blocked third-party fetches excluded)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(b) with motion allowed the globe turns by itself",
+     "ok": true,
+     "detail": "lon 19.8 -> 13.8"
+    },
+    {
+     "name": "(b) the first touch stops the auto-rotation",
+     "ok": true,
+     "detail": "lon 13.8 -> 13.8"
+    },
+    {
+     "name": "(a) motion run: 0 console errors and 0 page errors",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  "mobile": {
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 2,
+   "feeds": {
+    "flights": "fallback",
+    "ais-live-vessels": "fallback",
+    "local-firms": "live",
+    "satellites": "live",
+    "earthquakes": "live"
+   },
+   "checks": [
+    {
+     "name": "live feeds: earthquakes, fires and satellites answer from the public network",
+     "ok": true,
+     "detail": "{\"flights\":\"fallback\",\"ais-live-vessels\":\"fallback\",\"local-firms\":\"live\",\"satellites\":\"live\",\"earthquakes\":\"live\"}"
+    },
+    {
+     "name": "live feeds: flights and ships are labelled sample (no CORS-open public feed), never silently live",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "live feeds: layer chips say LIVE or SAMPLE",
+     "ok": true,
+     "detail": "flights=SAMPLE ais-live-vessels=SAMPLE local-firms=LIVE satellites=LIVE earthquakes=LIVE"
+    },
+    {
+     "name": "(a) live run: 0 console errors and 0 page errors",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(e) zero static images in the card; two real canvases and a live globe object",
+     "ok": true,
+     "detail": "{\"imgs\":0,\"canvases\":2,\"hasGlobe\":true}"
+    },
+    {
+     "name": "(e) the canvas is not flat or blank",
+     "ok": true,
+     "detail": "896 distinct colours"
+    },
+    {
+     "name": "(b) control: an undisturbed globe keeps its camera and a pixel-identical earth",
+     "ok": true,
+     "detail": "0 base px changed, camera [20,20]"
+    },
+    {
+     "name": "(b) horizontal drag rotates the camera by the angle the drag implies",
+     "ok": true,
+     "detail": "lon 20 -> 78.02 (58.0°, expected 57.7°)"
+    },
+    {
+     "name": "(b) horizontal drag changes the rendered pixels",
+     "ok": true,
+     "detail": "173013 px changed (48.6% of lit pixels)"
+    },
+    {
+     "name": "(b) vertical drag tilts the globe (latitude changes, longitude holds)",
+     "ok": true,
+     "detail": "lat 22 -> -8.95"
+    },
+    {
+     "name": "(b) zoom in magnifies the globe",
+     "ok": true,
+     "detail": "zoom 1 -> 1.96"
+    },
+    {
+     "name": "(b) reset returns to the starting camera",
+     "ok": true,
+     "detail": "{\"lon\":20,\"lat\":22,\"zoom\":1,\"layers\":\"flights,ais-live-vessels,local-firms,satellites,earthquakes\",\"markers\":188,\"selected\":null,\"feeds\":\"flights:fallback,ais-live-vessels:fallback,local-firms:fallback,satellites:fallback,earthquakes:fallback\"}"
+    },
+    {
+     "name": "(c) toggling Flights flips its aria-pressed state and layer list",
+     "ok": true,
+     "detail": "ais-live-vessels,local-firms,satellites,earthquakes"
+    },
+    {
+     "name": "(c) toggling Flights drops its markers from the count and its pixels from the canvas",
+     "ok": true,
+     "detail": "markers 188 -> 128; flight-colour px 1933 -> 0"
+    },
+    {
+     "name": "(c) the other layers keep drawing",
+     "ok": true,
+     "detail": "ship px 1397 -> 1397"
+    },
+    {
+     "name": "(c) toggling it back restores the layer",
+     "ok": true,
+     "detail": "px 1933"
+    },
+    {
+     "name": "(d) a ship marker is on screen to click",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) clicking the marker opens its inspector with the marker's own fields",
+     "ok": true,
+     "detail": "SAMPLE MAERSK 10Cargo×MMSI9990000IMOUnavailableSpeed17 ktCourse139°DestinationUn"
+    },
+    {
+     "name": "(d) the inspector sits fully inside the globe stage",
+     "ok": true,
+     "detail": "{\"x\":40,\"y\":291.375,\"width\":310,\"height\":151.5}"
+    },
+    {
+     "name": "(d) the selection is reflected in card state",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) clicking empty space closes the inspector",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(d) the keyboard roster selects a marker and flies the globe to it",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(b) keyboard: arrow keys turn the globe and + zooms",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "layout: no horizontal overflow",
+     "ok": true,
+     "detail": "{\"overflow\":false,\"cardRight\":374,\"vw\":390}"
+    },
+    {
+     "name": "(a) offline run: 0 console errors and 0 page errors from the card (blocked third-party fetches excluded)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(b) with motion allowed the globe turns by itself",
+     "ok": true,
+     "detail": "lon 19.73 -> 13.73"
+    },
+    {
+     "name": "(b) the first touch stops the auto-rotation",
+     "ok": true,
+     "detail": "lon 13.73 -> 13.73"
+    },
+    {
+     "name": "(a) motion run: 0 console errors and 0 page errors",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "(b) touch: a two-finger pinch zooms the globe",
+     "ok": true,
+     "detail": "zoom 1 -> 3"
+    },
+    {
+     "name": "(b) touch: a one-finger drag rotates it",
+     "ok": true,
+     "detail": "lon 13.73 -> 52.14"
+    }
+   ]
+  }
+ },
+ "failures": [],
+ "passed": true,
+ "counts": {
+  "desktop": {
+   "pass": 28,
+   "fail": 0
+  },
+  "mobile": {
+   "pass": 30,
+   "fail": 0
+  }
+ }
+}
