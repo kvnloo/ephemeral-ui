@@ -7,7 +7,7 @@
 export const STATES = { working: "Working", blocked: "Needs you", idle: "Idle", offline: "Offline" };
 
 export const HOSTS = [
-  { id: "groot", label: "groot", role: "Workstation · k3s server", online: true,
+  { id: "host-a", label: "host-a", role: "Workstation · k3s server", online: true,
     gauges: { cpu: 62, mem: 81, swap: 34, disk: 88, gpu: 71 },
     k3s: { node: "Ready", version: "v1.33", pods: [
       ["z0", "litellm", "Running", 0, ""], ["z0", "semantic-router", "Running", 0, ""],
@@ -20,7 +20,7 @@ export const HOSTS = [
         { id: "ossfactory", name: "ossfactory", state: "blocked", line: "approve: post wave HOSS-12 upstream (6 comments)", age: "4m", model: "opus" } ] },
       { kind: "omp", agents: [ { id: "omp-1", name: "omp · glide", state: "idle", line: "tests green · waiting for next ask", age: "22m", model: "sonnet" } ] },
       { kind: "Claude Code", agents: [ { id: "cc-1", name: "claude · dash", state: "working", line: "npm test -- hosts-tree (41 passed)", age: "now", model: "opus" } ] } ] },
-  { id: "mbp", label: "mbp", role: "Laptop · k3s agent (fleet-build)", online: true,
+  { id: "host-b", label: "host-b", role: "Laptop · k3s agent (fleet-build)", online: true,
     gauges: { cpu: 44, mem: 58, swap: 6, disk: 61, gpu: null },
     k3s: { node: "Ready", version: "v1.33", pods: [
       ["fleet", "hoss12-verify-152098", "Running", 0, ""], ["fleet", "hoss12-verify-151582", "Completed", 0, ""],
@@ -93,7 +93,7 @@ export const FACTORY = {
     { id: "l-s22", col: 1, label: "S22 · ChatGPT", kind: "host", state: "needs-you", reason: "System UI not responding (out of RAM)", action: "yield phone-compute lanes" },
     { id: "l-s25", col: 1, label: "S25 · DeepSeek", kind: "host", state: "live", reason: "source-packet analysis, read-only" },
     { id: "l-opus", col: 1, label: "Hermes · Opus", kind: "host", state: "live", reason: "core fixes + integration" },
-    { id: "l-mbp", col: 1, label: "MBP · k3s verify", kind: "host", state: "live", reason: "red/green on exact SHAs" },
+    { id: "l-host-b", col: 1, label: "Host B · k3s verify", kind: "host", state: "live", reason: "red/green on exact SHAs" },
     { id: "l-sol", col: 1, label: "fx · Sol", kind: "host", state: "idle", reason: "bounded support; waiting on brief" },
     { id: "c1", col: 2, label: "HOSS12-TEK-4821", kind: "subagent", state: "live", reason: "reviewing a maintainer PR" },
     { id: "c2", col: 2, label: "HOSS12-SALV-77", kind: "subagent", state: "failing", reason: "green fails: No module named aiohttp", action: "bump ENV_REV, re-judge" },
@@ -106,9 +106,9 @@ export const FACTORY = {
     { id: "r-t3", col: 3, label: "t3code", kind: "repo", state: "idle" } ],
   edges: [
     ["brain", "picker", "delegated", true], ["picker", "l-s22", "delegated", false], ["picker", "l-s25", "delegated", true],
-    ["brain", "l-opus", "delegated", true], ["brain", "l-mbp", "delegated", true], ["brain", "l-sol", "delegated", false],
-    ["l-opus", "c1", "delegated", true], ["l-mbp", "c2", "delegated", true], ["l-s22", "c3", "delegated", false],
-    ["l-s25", "c4", "delegated", true], ["l-mbp", "c5", "delegated", false],
+    ["brain", "l-opus", "delegated", true], ["brain", "l-host-b", "delegated", true], ["brain", "l-sol", "delegated", false],
+    ["l-opus", "c1", "delegated", true], ["l-host-b", "c2", "delegated", true], ["l-s22", "c3", "delegated", false],
+    ["l-s25", "c4", "delegated", true], ["l-host-b", "c5", "delegated", false],
     ["c1", "r-hermes", "touched", true], ["c2", "r-hermes", "touched", true], ["c3", "r-hermes", "touched", false],
     ["c4", "r-gev", "touched", true], ["c5", "r-newton", "touched", false], ["l-sol", "r-t3", "workspace", false] ]
 };

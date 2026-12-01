@@ -10,7 +10,7 @@ A source that is missing or fails becomes `sources[<name>] = {"ok": false, "erro
 board renders that as "not measured" instead of zeros. Shape: `ops-snapshot.v0` (see
 src/js/ops-data.js, which is the only reader).
 """
-import argparse, glob, hashlib, json, os, re, sqlite3, subprocess, time, urllib.request
+import argparse, glob, pathlib, hashlib, json, os, re, sqlite3, subprocess, time, urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -564,7 +564,25 @@ def collect():
 
 
 # ---------------------------------------------------------------- public sanitizer
-HOSTS = {"groot": "desktop", "mbp": "laptop", "galaxy-s22plus": "phone-a", "omarchy-phone": "phone-b", "boat": "cloud-box", "local": "desktop"}
+def _load_env_local():
+    """Tiny stdlib .env.local loader (repo root, gitignored). Real env vars win."""
+    f = pathlib.Path(__file__).resolve().parent.parent / ".env.local"
+    if not f.is_file():
+        return
+    for line in f.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+
+_load_env_local()
+# FLEET_HOSTS="real-name:public-alias,..." maps this fleet's machine names to the neutral labels shown publicly.
+HOSTS = {"local": "desktop"}
+for _pair in os.environ.get("FLEET_HOSTS", "").split(","):
+    if ":" in _pair:
+        _k, _v = _pair.split(":", 1)
+        HOSTS[_k.strip()] = _v.strip()
 NS_OK = {"kube-system", "kueue-system", "factory", "lanes", "phones"}
 TOOLS_OK = {"terminal", "read_file", "write_file", "patch", "search_files", "web_search", "web_extract", "execute_code", "delegate_task", "todo",
             "skill_view", "skill_manage", "skills_list", "memory", "clarify", "vision_analyze", "browser_navigate", "process", "session_search",
