@@ -140,8 +140,8 @@ not exhaust.
 
 The checks run against a stage copy of `src/`. Harness and evidence are in `out/ux-audit/`, which is
 gitignored: `audit.html` (a light page with only the card modules), `audit.mjs`, `journeys.mjs`,
-`gate2.sh`, screenshots and logs. Everything ran on groot with one headless-shell Chromium, run
-sequentially, because the MBP queue was held by another job:
+`gate2.sh`, screenshots and logs. Everything ran on host-a with one headless-shell Chromium, run
+sequentially, because the host-b queue was held by another job:
 
 - `audit.mjs`: every kind at 460 px. Screenshots before and after play, a dead-control probe
   (fresh card per control, with baseline mutations subtracted), overflow, unlabeled controls,

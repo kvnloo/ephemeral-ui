@@ -4872,8 +4872,8 @@
        "at": "2026-11-01T12:00:00.000Z",
        "hosts": [
         {
-         "id": "groot",
-         "label": "groot",
+         "id": "host-a",
+         "label": "host-a",
          "role": "Workstation · k3s server",
          "online": true,
          "gauges": {
@@ -4990,8 +4990,8 @@
          ]
         },
         {
-         "id": "mbp",
-         "label": "mbp",
+         "id": "host-b",
+         "label": "host-b",
          "role": "Laptop · k3s agent (fleet-build)",
          "online": true,
          "gauges": {
@@ -5218,7 +5218,7 @@
            "kind": "Claude Code"
           }
          ],
-         "id": "groot",
+         "id": "host-a",
          "k3s": {
           "node": "Ready",
           "pods": [
@@ -5267,7 +5267,7 @@
           ],
           "version": "v1.33"
          },
-         "label": "groot",
+         "label": "host-a",
          "online": true,
          "role": "Workstation · k3s server"
         },
@@ -5307,7 +5307,7 @@
            "kind": "Codex"
           }
          ],
-         "id": "mbp",
+         "id": "host-b",
          "k3s": {
           "node": "Ready",
           "pods": [
@@ -5335,7 +5335,7 @@
           ],
           "version": "v1.33"
          },
-         "label": "mbp",
+         "label": "host-b",
          "online": true,
          "role": "Laptop · k3s agent (fleet-build)"
         },
@@ -6435,9 +6435,9 @@
          "reason": "core fixes + integration"
         },
         {
-         "id": "l-mbp",
+         "id": "l-host-b",
          "col": 1,
-         "label": "MBP · k3s verify",
+         "label": "Host B · k3s verify",
          "kind": "host",
          "state": "live",
          "reason": "red/green on exact SHAs"
@@ -6548,7 +6548,7 @@
         ],
         [
          "brain",
-         "l-mbp",
+         "l-host-b",
          "delegated",
          true
         ],
@@ -6565,7 +6565,7 @@
          true
         ],
         [
-         "l-mbp",
+         "l-host-b",
          "c2",
          "delegated",
          true
@@ -6583,7 +6583,7 @@
          true
         ],
         [
-         "l-mbp",
+         "l-host-b",
          "c5",
          "delegated",
          false
@@ -6662,7 +6662,7 @@
         ],
         [
          "brain",
-         "l-mbp",
+         "l-host-b",
          "delegated",
          true
         ],
@@ -6679,7 +6679,7 @@
          true
         ],
         [
-         "l-mbp",
+         "l-host-b",
          "c2",
          "delegated",
          true
@@ -6697,7 +6697,7 @@
          true
         ],
         [
-         "l-mbp",
+         "l-host-b",
          "c5",
          "delegated",
          false
@@ -6785,9 +6785,9 @@
         },
         {
          "col": 1,
-         "id": "l-mbp",
+         "id": "l-host-b",
          "kind": "host",
-         "label": "MBP · k3s verify",
+         "label": "Host B · k3s verify",
          "reason": "red/green on exact SHAs",
          "state": "live"
         },
