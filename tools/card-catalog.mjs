@@ -23,7 +23,7 @@ const FIXED_MS = Date.parse(FIXED_AT);
 
 // Kinds no app in src/data/apps.json lists, and that no module maps to an app (FLEET_APPS, OPS_APPS,
 // INTEL_APPS do for theirs): the app their own tests mount them with.
-const OWN_APP = { "cua-action": "cua", "work-dock": "z0", "gev-contacts": "god-s-eye-view", "intel-suite": "glide" /* INTEL_APPS, intel-suite.js */ };
+const OWN_APP = { "cua-action": "cua", "work-dock": "z0", "gev-contacts": "god-s-eye-view", "gev-globe": "god-s-eye-view", "intel-suite": "glide" /* INTEL_APPS, intel-suite.js */ };
 // Card modules by role, for grouping in galleries. A new kinds-*.js lands in "app" until it is named here.
 const GROUP = { "kinds-a": "app", "kinds-b": "app", "kinds-3d": "studio", "kinds-c": "studio", "kinds-e": "studio", "kinds-f": "studio", "kinds-h": "app", "kinds-k": "studio", "kinds-p": "studio",
   "kinds-t": "trace", "kinds-i": "intent", "kinds-ops": "ops", "kinds-fleet": "fleet", "kinds-intel": "intel", "kinds-cua": "agent", "kinds-dock": "agent", "kinds-gev": "agent", "kinds-infra": "infra" };

@@ -732,6 +732,18 @@
   "example": false
  },
  {
+  "kind": "gev-globe",
+  "label": "GEV globe",
+  "group": "agent",
+  "app": {
+   "id": "god-s-eye-view",
+   "name": "God's Eye View",
+   "inCatalog": true
+  },
+  "seed": "god-s-eye-viewgev-globe",
+  "example": false
+ },
+ {
   "kind": "health-activity",
   "label": "Health activity (source)",
   "group": "app",

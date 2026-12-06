@@ -1609,6 +1609,30 @@
         }
       }
     },
+    "gev-globe": {
+      "surface": "catalog",
+      "grade": "A",
+      "status": "qualified",
+      "reason": "Drag-to-rotate canvas globe with layer toggles, a marker inspector and a keyboard roster; every layer says whether it is live or a labelled sample.",
+      "receipts": {
+        "390": {
+          "fixture": "gev-globe/god-s-eye-view",
+          "control": "Flights layer",
+          "keyboard": "event:toggle_layer",
+          "pointer": "event:toggle_layer",
+          "overflow": false,
+          "webgl": false
+        },
+        "1280": {
+          "fixture": "gev-globe/god-s-eye-view",
+          "control": "Flights layer",
+          "keyboard": "event:toggle_layer",
+          "pointer": "event:toggle_layer",
+          "overflow": false,
+          "webgl": false
+        }
+      }
+    },
     "intent-declare": {
       "surface": "catalog",
       "grade": "A",
