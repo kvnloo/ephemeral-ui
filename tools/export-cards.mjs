@@ -60,7 +60,7 @@ if (!items.length) throw Error("no cards: pass --playlist, --program or --cards 
 themeId ??= "hermes-nous"; title ??= "ephemeral-ui cards";
 
 // ---- kind → module (keys of each top-level KINDS_* object); fail loudly on an unknown kind
-const MOD_CSS = { "kinds-3d": "studio.css", "kinds-c": "studio.css", "kinds-e": "studio.css", "kinds-f": "studio.css", "kinds-p": "studio.css", "kinds-t": "trace.css", "kinds-i": "intent.css", "kinds-infra": "infra.css", "kinds-fleet": ["fleet.css", "fleet-hosts.css", "fleet-pm.css", "fleet-factory.css"], "kinds-ops": ["stats.css", "ops.css"] };
+const MOD_CSS = { "kinds-3d": "studio.css", "kinds-c": "studio.css", "kinds-e": "studio.css", "kinds-f": "studio.css", "kinds-p": "studio.css", "kinds-t": "trace.css", "kinds-i": "intent.css", "kinds-infra": "infra.css", "kinds-gev": "gev.css", "kinds-fleet": ["fleet.css", "fleet-hosts.css", "fleet-pm.css", "fleet-factory.css"], "kinds-ops": ["stats.css", "ops.css"] };
 const owner = {};
 for (const f of fs.readdirSync(path.join(src, "js")).filter((f) => /^kinds-.*\.js$/.test(f))) {
   const s = fs.readFileSync(path.join(src, "js", f), "utf8"); const m = s.match(/export const (KINDS_\w+) = \{([\s\S]*?)\n\};?/) || s.match(/export const (KINDS_\w+) = \{(.*)\};/);

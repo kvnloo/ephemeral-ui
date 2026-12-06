@@ -24,6 +24,14 @@ async function exercise(kind, card) {
     const button = buttons.nth(index);
     await button.click();
     assert.equal(await button.getAttribute("aria-pressed"), "true");
+  } else if (kind === "gev-globe") {
+    const layer = card.getByRole("button", { name: "Flights layer" });
+    await layer.click();
+    assert.equal(await layer.getAttribute("aria-pressed"), "false");
+    await layer.click();
+    assert.equal(await layer.getAttribute("aria-pressed"), "true");
+    const canvas = card.locator("canvas.gg-over");
+    assert.ok(await canvas.evaluate((c) => c.width > 0 && c.height > 0), "the globe canvas has size");
   } else if (kind === "work-dock") {
     await card.getByRole("button", { name: "Pin to input bar" }).click();
     const bubble = page.locator("#demo-dock .wd-bubble");
@@ -61,7 +69,7 @@ async function exercise(kind, card) {
 }
 
 // The dedicated shells keep their documented skin; their shared header still switches.
-const fixedSkin = (kind) => kind === "cua-action" || kind === "gev-contacts" || /^trace(?:-|$)/.test(kind);
+const fixedSkin = (kind) => kind === "cua-action" || kind === "gev-contacts" || kind === "gev-globe" || /^trace(?:-|$)/.test(kind);
 
 async function readPalette(card) {
   return card.evaluate((el) => {

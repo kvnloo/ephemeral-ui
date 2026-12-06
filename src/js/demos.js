@@ -34,7 +34,7 @@ async function boot() {
     radio.checked = radio.value === state.brand;
     radio.onchange = () => { if (radio.checked) setBrand(radio.value); };
   }
-  if (c.el.matches(".k-trace, .k-cua-action, .k-gev-contacts")) {
+  if (c.el.matches(".k-trace, .k-cua-action, .k-gev-contacts, .k-gev-globe")) {
     $("#demo-skin").hidden = false;
     $("#demo-skin").textContent = "This card keeps its dedicated skin in both modes. The header treatment still switches.";
   }

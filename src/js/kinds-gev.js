@@ -1,6 +1,7 @@
 import { h } from './motion.js';
 import { shell } from './shell.js';
 import { tell } from './loop.js';
+import { gevGlobeMake } from './gev-globe.js';
 import { GEV_SOURCE, GEV_EXAMPLE, aircraftResult, filterAircraft, reading, areaCentre, polar, rangeFor } from './gev-data.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const s = (tag, attrs = {}, ...kids) => { const n = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); n.append(...kids); return n; };
@@ -92,4 +93,7 @@ export function gevContactsMake(app, rng, opts = {}) {
   render();
   return { el, spec, play: async () => {}, setResult(result) { const next = aircraftResult(result); input = next; spec.input = next; spec.provenance = 'caller-supplied'; disclaimer.textContent = 'CALLER-SUPPLIED SNAPSHOT · not a live connection'; el.querySelector('.eu-status').textContent = 'Snapshot'; selected = null; render(); } };
 }
-export const KINDS_GEV = { 'gev-contacts': { label: 'GEV contacts', verb: () => 'Inspect aircraft contacts', make: gevContactsMake } };
+export const KINDS_GEV = {
+  "gev-contacts": { label: 'GEV contacts', verb: () => 'Inspect aircraft contacts', make: gevContactsMake },
+  "gev-globe": { label: 'GEV globe', verb: () => 'Inspect the live globe', make: gevGlobeMake },
+};

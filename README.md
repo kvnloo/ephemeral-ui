@@ -53,6 +53,27 @@ Live: https://ephemeralui.vercel.app (Vercel project `ephemeral-ui`, scope kvnlo
   [catalog/README.md](catalog/README.md).
 - ⌘K palette over apps, kinds, themes and sections. `#theme=<id>` and `#app=<id>` deep-link.
 
+## GEV globe (`gev-globe`)
+
+The real God's Eye View on a card, not a screenshot of it: an orthographic canvas globe (Natural Earth 110m coastlines,
+real sun-lit day side) you **drag to rotate**, pinch or `+`/`-` to zoom, and click a marker to inspect. Its layers are GEV's
+own registered layer ids (`flights`, `ais-live-vessels`, `local-firms`, `satellites`, `earthquakes`) and its rows are
+GEV's tool-result rows (`aircraft_in_area`, `vessels_in_area`, `get_active_fires`, `satellites_overhead`,
+`get_earthquakes`; contracts pinned in `src/js/gev-globe-data.js`). Every layer wears a chip saying where it came from:
+
+| chip | meaning |
+|---|---|
+| `LIVE` | the public feed answered: earthquakes (USGS), fires (NASA EONET open wildfire events), satellites (TLE API, two-body+J2 propagation) |
+| `GEV ANSWER` | a host handed the card a real `mcp__gev__*` result (`input.results`, `setResult(result)`) or a loader (`input.loaders.flights = () => aircraft_in_area(...)`) |
+| `SAMPLE` | a labelled synthetic fallback. Flights and ships stay `SAMPLE` in a page: adsb.lol, OpenSky and AIS send no CORS headers (GEV reaches them through its server proxy), so the card never calls them from a browser |
+
+Actions stay intents: `select_marker`, `toggle_layer`, `request_track` and `open_in_gev` (GEV `createView` arguments:
+`{ camera: { lat, lon, altitude_m }, layers }`). The card never claims an app action ran. Regenerate the coastlines with
+`node tools/gev-land.mjs land-110m.json`. Checks: `node --test tools/gev-globe.test.mjs tools/gev-globe-dom.test.mjs` and, with
+`src/` served, `node tools/gev-globe.browser.mjs http://localhost:8765/` (desktop and phone viewports: console errors,
+drag-to-rotate measured in canvas pixels, layer toggles, marker inspector, pinch and touch). The single-file export works:
+`node tools/export-cards.mjs --cards god-s-eye-view:gev-globe --out gev-globe.html`.
+
 ## Standalone card demos
 
 Use **Live demos** from the kit, or open [the demo index](src/demos.html) at `/demos.html` on
@@ -68,7 +89,7 @@ and the app’s editor palette where present. The switch does not remount the ca
 no verified brand color keep a neutral tile and use a muted accent in Full brand.
 
 Fixed skins: the eight `trace*` cards keep the omp-stats dark surface and chart palette;
-`cua-action` keeps its dark driver/evidence HUD, and `gev-contacts` keeps its dark radar HUD.
+`cua-action` keeps its dark driver/evidence HUD, and `gev-contacts` and `gev-globe` keep their dark God's Eye View HUD.
 Their shared header switches modes too, but their dedicated surfaces and status colors do not.
 Semantic chart lanes, status colors, and preview media (such as a 3D viewport or radar plot)
 are content, not app branding.
